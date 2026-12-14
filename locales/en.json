@@ -276,7 +276,8 @@
     "notifyHint": "We'll let you know when products launch.",
     "label": "Products",
     "orahName": "DYNX Orah",
-    "orahDesc": "Booking and scheduling platform that turns every open hour into a confirmed appointment."
+    "orahDesc": "Booking and scheduling platform that turns every open hour into a confirmed appointment.",
+    "orahLinkLabel": "DYNX Orah — visit useorah.com (opens in a new tab)"
   },
   "insights": {
     "subtitle": "Analysis, real cases and practical guides on AI, automation and intelligent systems.",
