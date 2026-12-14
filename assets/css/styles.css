@@ -1873,6 +1873,12 @@ body.mm-lock{overflow:hidden}
 @media(max-width:900px){.lp-grid2{grid-template-columns:1fr}}
 .lp-cell-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lp-tag{font-size:12px;color:var(--lp-t2);border:1px solid var(--lp-line2);border-radius:999px;padding:3px 10px}
+/* Tarjeta de producto enlazada a su sitio (logo junto al nombre, enlace al pie) */
+.lp-pname{display:flex;align-items:center;gap:12px}
+.lp-plogo{flex:none;width:30px;height:30px;border-radius:6px}
+.lp-visit{margin-top:auto;padding-top:24px}
+.lp-cell--link:hover .lp-visit{color:#fff!important}
+.lp-cell--link:hover .lp-ar{transform:translate(2px,-2px)}
 .lp-note{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:56px}
 .lp-note p{font-size:14px;color:#8a8a8a}
 .lp-rows{border-top:1px solid var(--lp-line)}

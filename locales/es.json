@@ -276,7 +276,8 @@
     "notifyHint": "Te avisaremos cuando los productos estén disponibles.",
     "label": "Productos",
     "orahName": "DYNX Orah",
-    "orahDesc": "Plataforma de reservas y agendamiento que convierte cada hora disponible en una cita confirmada."
+    "orahDesc": "Plataforma de reservas y agendamiento que convierte cada hora disponible en una cita confirmada.",
+    "orahLinkLabel": "DYNX Orah — visitar useorah.com (se abre en una pestaña nueva)"
   },
   "insights": {
     "subtitle": "Análisis, casos reales y guías prácticas sobre IA, automatización y sistemas inteligentes.",
