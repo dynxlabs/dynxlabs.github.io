@@ -25,6 +25,8 @@ function rewriteHref(href, lang) {
   if (href === '/terms-of-service') return lang === 'es' ? '/es/terminos/' : '/en/terms/';
   // Cookie policy = the cookies section of the privacy policy.
   if (href === '/cookie-policy') return lang === 'es' ? '/es/privacidad/#sec-6' : '/en/privacy/#sec-6';
+  // Sitio de DYNX Orah: la portada en español es la raíz y la inglesa vive en /en/.
+  if (href === '/orah-site') return lang === 'es' ? 'https://useorah.com/' : 'https://useorah.com/en/';
 
   const sameOrigin = href.match(/^https?:\/\/(?:www\.)?dynxlabs\.com(\/[^\s]*)?$/i);
   if (/^(mailto:|tel:|sms:|https?:)/i.test(href) && !sameOrigin) return href; // external
