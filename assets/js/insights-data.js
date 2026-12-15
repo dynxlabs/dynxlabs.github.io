@@ -43,6 +43,23 @@ const INSIGHTS_CATEGORIES = {
 
 const INSIGHTS_ARTICLES = [
   {
+    "slug": "busqueda-con-ia-claude-google-chatgpt-recomienden-tu-empresa",
+    "category": "inteligencia-artificial",
+    "date": "2026-12-15",
+    "readTime": {
+      "en": "6 min read",
+      "es": "6 min de lectura"
+    },
+    "en": {
+      "title": "AI Search: How to Get Claude, Google and ChatGPT to Recommend Your Company",
+      "summary": "More and more answers arrive without a click. What Anthropic, Google, OpenAI and research say about getting AI to cite and recommend your company."
+    },
+    "es": {
+      "title": "Búsqueda con IA: cómo lograr que Claude, Google y ChatGPT recomienden tu empresa",
+      "summary": "Cada vez más respuestas llegan sin un clic. Qué dicen Anthropic, Google, OpenAI y la investigación sobre cómo lograr que la IA cite y recomiende a tu empresa."
+    }
+  },
+  {
     "slug": "medgemma-2-ia-medica-abierta-google",
     "category": "inteligencia-artificial",
     "date": "2026-12-15",
