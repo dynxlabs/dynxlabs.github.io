@@ -43,6 +43,23 @@ const INSIGHTS_CATEGORIES = {
 
 const INSIGHTS_ARTICLES = [
   {
+    "slug": "medgemma-2-ia-medica-abierta-google",
+    "category": "inteligencia-artificial",
+    "date": "2026-12-15",
+    "readTime": {
+      "en": "5 min read",
+      "es": "5 min de lectura"
+    },
+    "en": {
+      "title": "MedGemma 2: Google's Open Medical AI That Can Run Inside the Hospital",
+      "summary": "Google released MedGemma 2, an open medical AI model that can run on in-house servers or offline. What it offers, what it is not, and what companies should evaluate."
+    },
+    "es": {
+      "title": "MedGemma 2: la IA médica abierta de Google que puede funcionar dentro del hospital",
+      "summary": "Google lanzó MedGemma 2, un modelo abierto de IA médica que puede ejecutarse en servidores propios o sin conexión. Qué ofrece, qué no es y qué deben evaluar las empresas."
+    }
+  },
+  {
     "slug": "multimodal-ai-texto-imagen-voz",
     "category": "inteligencia-artificial",
     "date": "2026-10-22",
