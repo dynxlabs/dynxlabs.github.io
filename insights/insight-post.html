@@ -159,6 +159,20 @@
       font-style: italic;
     }
 
+    /* Fuentes (formato aprobado 15/12/2026): contador, [01], título enlazado, flecha ↗ */
+    .post-sources { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .post-sources__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 1.25rem; }
+    .post-body .post-sources__head h2 { margin: 0; }
+    .post-sources__count { color: rgba(255,255,255,0.45); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .post-body ol.post-sources__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+    .post-body .post-sources__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 14px; align-items: start; margin: 0; }
+    .post-sources__num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); border-radius: 4px; padding: 0 6px; line-height: 1.7; margin-top: 0.2rem; }
+    .post-sources__ref { color: rgba(255,255,255,0.85); line-height: 1.65; overflow-wrap: anywhere; }
+    .post-body .post-sources__title { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
+    .post-body .post-sources__title:hover { text-decoration-color: #fff; }
+    .post-sources__meta { color: rgba(255,255,255,0.5); }
+    .post-body .post-sources__arrow { color: rgba(255,255,255,0.45); text-decoration: none; line-height: 1.65; }
+    .post-body .post-sources__arrow:hover { color: #fff; }
     .post-placeholder {
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.07);
