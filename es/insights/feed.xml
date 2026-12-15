@@ -7,7 +7,16 @@
     <atom:link href="https://dynxlabs.com/es/insights/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Artículos de DYNX Labs sobre inteligencia artificial, automatización, integración de sistemas y tecnología empresarial.</description>
     <language>es</language>
-    <lastBuildDate>Thu, 22 Oct 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>MedGemma 2: la IA médica abierta de Google que puede funcionar dentro del hospital</title>
+      <link>https://dynxlabs.com/es/insights/medgemma-2-ia-medica-abierta-google/</link>
+      <guid isPermaLink="true">https://dynxlabs.com/es/insights/medgemma-2-ia-medica-abierta-google/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Inteligencia Artificial</category>
+      <dc:creator>Arois Monsalve</dc:creator>
+      <description>Google lanzó MedGemma 2, un modelo abierto de IA médica que puede ejecutarse en servidores propios o sin conexión. Qué ofrece, qué no es y qué deben evaluar las empresas.</description>
+    </item>
     <item>
       <title>Multimodal AI: cuando tu IA entiende texto, imagen y voz</title>
       <link>https://dynxlabs.com/es/insights/multimodal-ai-texto-imagen-voz/</link>
