@@ -32,7 +32,7 @@ const path = require('path');
 const { parse } = require('node-html-parser');
 const { rewriteHref } = require('./rewrite-href.js');
 const { get, isInvalid, escapeText, bakeText, bakeLangToggle } = require('./i18n-bake.js');
-const { SOLUTIONS } = require('./solutions.js');
+const { SOLUTIONS, HUB } = require('./solutions.js');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = 'https://dynxlabs.com';
@@ -146,8 +146,39 @@ function solutionMain(sol) {
 </main>`;
 }
 
+// Index page (/es/soluciones · /en/solutions): same markup as the Products overview
+// page (es/products): hero + numbered card grid + note with one action.
+function hubMain() {
+  const cards = SOLUTIONS.map((sol, i) => `
+        <a class="lp-cell lp-cell--static lp-cell--link" href="/${sol.en}">
+          <div class="lp-cell-top"><span class="lp-num">${String(i + 1).padStart(2, '0')}</span></div>
+          <h3 data-i18n="solutions.${sol.key}.title"></h3>
+          <p data-i18n="services.${sol.key}.description"></p>
+          <span class="lp-tlink lp-visit"><span data-i18n="solutions.viewLink"></span> <span class="lp-ar" aria-hidden="true">&rarr;</span></span>
+        </a>`).join('');
+  return `<main class="lp" id="main-content">
+  <section class="lp-phero">
+    <div class="lp-wrap">
+      <div class="lp-label" data-i18n="solutions.label"></div>
+      <h1 data-i18n="solutions.label"></h1>
+      <p data-i18n="solutions.hubIntro"></p>
+    </div>
+  </section>
+  <section class="lp-sec lp-sec--flush">
+    <div class="lp-wrap">
+      <div class="lp-grid3 lp-grid2">${cards}
+      </div>
+      <div class="lp-note">
+        <a class="lp-btn" href="/contact"><span data-i18n="landing.ctaBtn"></span></a>
+        <p data-i18n="solutions.hubNote"></p>
+      </div>
+    </div>
+  </section>
+</main>`;
+}
+
 function solutionSource(sol) {
-  return SOLUTION_TEMPLATE.split('__META__').join(sol.meta).replace('<!--SOLUTION_MAIN-->', solutionMain(sol));
+  return SOLUTION_TEMPLATE.split('__META__').join(sol.meta).replace('<!--SOLUTION_MAIN-->', sol === HUB ? hubMain() : solutionMain(sol));
 }
 
 // Every data-i18n* key of a solution page must exist in both languages (no silent fallbacks).
@@ -160,7 +191,7 @@ function assertKeys(html, dicts, where) {
   }
 }
 
-SOLUTIONS.forEach(sol => PAGES.push({ solution: sol, meta: sol.meta, paths: { es: sol.es, en: sol.en } }));
+[HUB, ...SOLUTIONS].forEach(sol => PAGES.push({ solution: sol, meta: sol.meta, paths: { es: sol.es, en: sol.en } }));
 
 /* ---------- helpers ---------- */
 function loadLocale(lang) {
@@ -493,7 +524,7 @@ function bake(lang, dict, page) {
 /* ---------- run ---------- */
 let count = 0;
 const DICTS = { es: loadLocale('es'), en: loadLocale('en') };
-SOLUTIONS.forEach(sol => assertKeys(solutionSource(sol), DICTS, `solution ${sol.key}`));
+[HUB, ...SOLUTIONS].forEach(sol => assertKeys(solutionSource(sol), DICTS, `solution ${sol.key}`));
 for (const lang of Object.keys(LANGS)) {
   const dict = DICTS[lang];
   for (const page of PAGES) {

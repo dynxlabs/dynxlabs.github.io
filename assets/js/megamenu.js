@@ -33,6 +33,7 @@
       'dashboards-reporting': 'dashboards-y-reportes', 'system-integrations': 'integracion-de-sistemas',
       'business-intelligence': 'inteligencia-de-negocios', 'custom-saas': 'software-a-medida'
     };
+    if (href === '/solutions') return l === 'es' ? '/es/soluciones' : '/en/solutions';
     const sm = href.match(/^\/solutions\/([a-z-]+)$/);
     if (sm && Object.prototype.hasOwnProperty.call(SOL, sm[1])) return l === 'es' ? '/es/soluciones/' + SOL[sm[1]] : '/en/solutions/' + sm[1];
     if (/^\/(es|en)(\/|#|$)/.test(href)) return href;
@@ -59,25 +60,20 @@
       id: 'soluciones', label: { es: 'Soluciones', en: 'Solutions' },
       pk: { es: 'Qué hacemos', en: 'What we do' },
       primary: [
-        { t: { es: 'AI Agents', en: 'AI Agents' }, h: '/solutions/ai-agents' },
-        { t: { es: 'Workflow Automation', en: 'Workflow Automation' }, h: '/solutions/workflow-automation' },
-        { t: { es: 'Dashboards & Reporting', en: 'Dashboards & Reporting' }, h: '/solutions/dashboards-reporting' },
-        { t: { es: 'System Integrations', en: 'System Integrations' }, h: '/solutions/system-integrations' },
-        { t: { es: 'Business Intelligence', en: 'Business Intelligence' }, h: '/solutions/business-intelligence' },
-        { t: { es: 'Custom SaaS', en: 'Custom SaaS' }, h: '/solutions/custom-saas' }
+        { t: { es: 'Explorar todas las soluciones', en: 'Explore all solutions' }, h: '/solutions' },
+        { t: { es: 'Nuestro Método', en: 'Our Method' }, h: '/#method' }
       ],
-      sk: { es: 'Cómo trabajamos', en: 'How we work' },
+      sk: { es: 'Siguiente paso', en: 'Next step' },
       secondary: [
-        { t: { es: 'Nuestro Método', en: 'Our Method' }, h: '/#method' },
-        { t: { es: 'Tecnologías', en: 'Tech Stack' }, h: '/#stack' },
-        { t: { es: 'Ver todos los servicios', en: 'View all services' }, h: '/#services', arrow: true }
+        { t: { es: 'Preguntas frecuentes', en: 'FAQ' }, h: '/faq', arrow: true },
+        { t: { es: 'Hablemos de tu proyecto', en: "Let's talk about your project" }, h: '/contact', arrow: true }
       ]
     },
     {
       id: 'productos', label: { es: 'Productos', en: 'Products' },
       pk: { es: 'Explora', en: 'Explore' },
       primary: [
-        { t: { es: 'Visión general de Productos', en: 'Products overview' }, h: '/products' },
+        { t: { es: 'Explorar todos los productos', en: 'Explore all products' }, h: '/products' },
         { t: { es: 'Investigación (próximamente)', en: 'Research (coming soon)' }, h: '/research' }
       ],
       sk: { es: 'Mientras tanto', en: 'Meanwhile' },
@@ -127,10 +123,16 @@
           noResults: 'No results for', select: 'Select', open: 'Open menu', close: 'Close menu', brand: 'DYNX Search' }
   };
 
+  // Solutions in the search: the title in each language (same names as the pages) and the
+  // other language's name as an extra keyword (k), so both are found from either language.
   const SERVICES = [
-    { t: 'AI Agents', h: '/solutions/ai-agents' }, { t: 'Workflow Automation', h: '/solutions/workflow-automation' },
-    { t: 'Dashboards & Reporting', h: '/solutions/dashboards-reporting' }, { t: 'System Integrations', h: '/solutions/system-integrations' },
-    { t: 'Business Intelligence', h: '/solutions/business-intelligence' }, { t: 'Custom SaaS', h: '/solutions/custom-saas' }
+    { t: { es: 'Soluciones', en: 'Solutions' }, d: { es: 'Todas las soluciones de DYNX Labs', en: 'All DYNX Labs solutions' }, h: '/solutions' },
+    { t: { es: 'Agentes de IA', en: 'AI Agents' }, h: '/solutions/ai-agents' },
+    { t: { es: 'Automatización de procesos', en: 'Workflow Automation' }, h: '/solutions/workflow-automation' },
+    { t: { es: 'Dashboards y reportes', en: 'Dashboards & Reporting' }, h: '/solutions/dashboards-reporting' },
+    { t: { es: 'Integración de sistemas', en: 'System Integrations' }, h: '/solutions/system-integrations' },
+    { t: { es: 'Inteligencia de negocios', en: 'Business Intelligence' }, h: '/solutions/business-intelligence' },
+    { t: { es: 'Software a medida', en: 'Custom SaaS' }, h: '/solutions/custom-saas' }
   ];
   const PAGES = [
     { t: { es: 'Inicio', en: 'Home' }, d: { es: 'Automate the Work. Accelerate the Business.', en: 'Automate the Work. Accelerate the Business.' }, h: '/' },
@@ -147,7 +149,7 @@
 
   function buildSearch() {
     SEARCH = [];
-    SERVICES.forEach(s => SEARCH.push({ t: { es: s.t, en: s.t }, d: { es: 'Servicio de DYNX Labs', en: 'DYNX Labs service' }, c: 'soluciones', h: s.h }));
+    SERVICES.forEach(s => SEARCH.push({ t: s.t, d: s.d || { es: 'Solución de DYNX Labs', en: 'DYNX Labs solution' }, k: s.t.es + ' ' + s.t.en, c: 'soluciones', h: s.h }));
     PAGES.forEach(p => SEARCH.push({ t: p.t, d: p.d, c: 'empresa', h: p.h }));
     ARTICLES.forEach(a => SEARCH.push({ t: a.t, d: CATS[a.cat] || { es: a.cat, en: a.cat }, c: 'insights', h: '/insights/' + a.slug }));
   }
@@ -269,7 +271,7 @@
     curResults = SEARCH.filter(it => {
       if (pill !== 'todos' && it.c !== pill) return false;
       if (!toks.length) return true;
-      const hay = norm(L(it.t) + ' ' + L(it.d) + ' ' + it.c);
+      const hay = norm(L(it.t) + ' ' + L(it.d) + ' ' + it.c + ' ' + (it.k || ''));
       return toks.every(t => hay.includes(t));
     });
     activeRes = curResults.length ? 0 : -1;

@@ -132,6 +132,7 @@
     "insRealCases": "Casos Reales",
     "insWorkflows": "Workflows",
     "viewAllArticles": "Ver todos los artículos",
+    "allSolutions": "Explorar todas las soluciones",
     "leadership": "Liderazgo"
   },
   "cookie": {
@@ -360,6 +361,10 @@
       "title": "404 — Página no encontrada | DYNX Labs",
       "desc": "La página que buscas no existe o ha sido movida. Vuelve al inicio de DYNX Labs."
     },
+    "solHub": {
+      "title": "Soluciones | DYNX Labs",
+      "desc": "Agentes de IA, automatización de procesos, dashboards, integración de sistemas, inteligencia de negocios y software a medida para tu empresa."
+    },
     "solAiAgents": {
       "title": "Agentes de IA (AI Agents) | DYNX Labs",
       "desc": "Agentes de IA a la medida de tu operación: atienden consultas, gestionan leads, procesan documentos y actúan dentro de tus sistemas."
@@ -435,6 +440,9 @@
     "productTitle": "Producto relacionado",
     "faqTitle": "Preguntas frecuentes",
     "met3Desc": "Ponemos la solución en producción con pruebas reales, capacitamos a tu equipo y te acompañamos después del lanzamiento para ajustar lo que haga falta.",
+    "hubIntro": "Diseñamos e implementamos soluciones para automatizar y conectar la operación de tu empresa.",
+    "viewLink": "Ver solución",
+    "hubNote": "Te ayudamos a elegir la solución adecuada para tu operación.",
     "ai": {
       "title": "Agentes de IA",
       "what": "Un agente de IA recibe la información que llega a tu operación —un mensaje, un correo, un documento o un formulario—, decide el siguiente paso según las reglas de tu negocio y actúa dentro de tus sistemas: registra, actualiza, notifica o deriva a una persona cuando hace falta. Lo diseñamos a la medida de tus procesos y lo conectamos con las herramientas que ya usas.",

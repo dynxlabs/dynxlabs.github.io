@@ -132,6 +132,7 @@
     "insRealCases": "Real Cases",
     "insWorkflows": "Workflows",
     "viewAllArticles": "View all articles",
+    "allSolutions": "Explore all solutions",
     "leadership": "Leadership"
   },
   "cookie": {
@@ -360,6 +361,10 @@
       "title": "404 — Page Not Found | DYNX Labs",
       "desc": "The page you are looking for could not be found. Return to the DYNX Labs homepage."
     },
+    "solHub": {
+      "title": "Solutions | DYNX Labs",
+      "desc": "AI agents, workflow automation, dashboards, system integrations, business intelligence and custom software, built around your company."
+    },
     "solAiAgents": {
       "title": "AI Agents | DYNX Labs",
       "desc": "AI agents built around your operations: they handle inquiries, manage leads, process documents and take action inside your systems."
@@ -435,6 +440,9 @@
     "productTitle": "Related product",
     "faqTitle": "Frequently asked questions",
     "met3Desc": "We take the solution live with real-world testing, train your team, and stay with you after launch to fine-tune whatever is needed.",
+    "hubIntro": "We design and implement solutions to automate and connect your company’s operations.",
+    "viewLink": "View solution",
+    "hubNote": "We’ll help you choose the right solution for your operation.",
     "ai": {
       "title": "AI Agents",
       "what": "An AI agent receives the information that reaches your operation —a message, an email, a document or a form—, decides the next step according to your business rules and acts inside your systems: it records, updates, notifies or hands off to a person when needed. We design it around your processes and connect it to the tools you already use.",

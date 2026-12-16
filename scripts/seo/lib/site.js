@@ -57,7 +57,8 @@ for (const lg of LEGAL_PAGES) {
 
 // Solution (service) pages: indexable, generated, different slug per language
 // (scripts/solutions.js). PAGE_ALTS gives their exact es/en/x-default URLs.
-const { SOLUTIONS } = require('../../solutions.js');
+const { SOLUTIONS: SOLUTION_PAGES, HUB } = require('../../solutions.js');
+const SOLUTIONS = [HUB, ...SOLUTION_PAGES]; // index page + the six
 const PAGE_ALTS = {}; // page URL -> { es, en, x-default }
 for (const sol of SOLUTIONS) {
   const es = `${BASE}/es/${sol.es}`, en = `${BASE}/en/${sol.en}`;
