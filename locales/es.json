@@ -330,31 +330,31 @@
   "meta": {
     "home": {
       "title": "DYNX Labs — Automate the Work. Accelerate the Business.",
-      "desc": "Construimos software impulsado por IA que permite a los equipos automatizar operaciones, integrar herramientas y tomar decisiones más rápidas basadas en datos confiables."
+      "desc": "Diseñamos agentes de IA y automatizaciones que se integran a tus sistemas y eliminan el trabajo repetitivo. IA que ejecuta, no solo asiste."
     },
     "products": {
       "title": "Productos | DYNX Labs",
-      "desc": "Herramientas que DYNX Labs está construyendo para automatizar operaciones comunes: reservas y agendamiento, gestión de leads, dashboards en tiempo real e integraciones sin código."
+      "desc": "Herramientas que DYNX Labs está construyendo para automatizar operaciones: reservas y agendamiento, leads con IA, dashboards e integraciones sin código."
     },
     "research": {
       "title": "Investigación | DYNX Labs",
-      "desc": "Investigación de DYNX Labs sobre agentes de IA, diseño de workflows, orquestación de LLMs y patrones de automatización."
+      "desc": "Investigación de DYNX Labs sobre agentes de IA, diseño de workflows, orquestación de LLMs, patrones de automatización e inteligencia de negocios."
     },
     "faq": {
       "title": "Preguntas frecuentes | DYNX Labs",
-      "desc": "Respuestas sobre precios, plazos, integraciones, seguridad y soporte en los proyectos de automatización con IA de DYNX Labs."
+      "desc": "Precios, plazos, integraciones, seguridad y soporte: respuestas sobre los proyectos de automatización con IA de DYNX Labs."
     },
     "contact": {
       "title": "Contacto | DYNX Labs",
-      "desc": "Cuéntanos tu operación y te mostramos qué se puede automatizar. Sesión de descubrimiento gratuita de 45 minutos."
+      "desc": "¿Listo para automatizar tus operaciones? Cuéntanos tus objetivos y te contactamos en menos de 48 horas con una propuesta personalizada, sin compromiso."
     },
     "insights": {
       "title": "Insights | DYNX Labs",
-      "desc": "Guías prácticas y casos reales sobre agentes de IA, automatización, datos y workflows para empresas."
+      "desc": "Análisis, casos reales y guías prácticas sobre agentes de IA, automatización y sistemas inteligentes para empresas."
     },
     "leadership": {
       "title": "Liderazgo | DYNX Labs",
-      "desc": "Arois Monsalve, Founder & CEO de DYNX Labs: más de 20 años en operaciones, ingeniería y tecnología, hoy al servicio de la automatización con IA."
+      "desc": "Arois Monsalve, Founder & CEO de DYNX Labs: ingeniero mecánico con más de 20 años en operaciones, ingeniería y tecnología, hoy aplicando la IA."
     },
     "notFound": {
       "title": "404 — Página no encontrada | DYNX Labs",
