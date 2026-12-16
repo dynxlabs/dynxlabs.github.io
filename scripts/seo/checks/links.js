@@ -55,7 +55,7 @@ module.exports = function run(ctx, report) {
         toggles++;
         const btnLang = a.getAttribute('data-lang');
         const tail = p.path.replace(`/${p.lang}/`, '');
-        const want = `/${btnLang}/${tail}`;
+        const want = p.alts ? p.alts[btnLang].replace(S.BASE, '') : `/${btnLang}/${tail}`;
         if (pathOnly !== want) toggle.push({ where, expected: `selector de idioma → ${want}`, found: pathOnly });
         if (a.getAttribute('hreflang') !== btnLang) toggle.push({ where, expected: `hreflang="${btnLang}"`, found: String(a.getAttribute('hreflang')) });
       } else if (m[1] !== p.lang) {

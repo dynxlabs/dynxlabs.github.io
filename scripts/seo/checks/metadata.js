@@ -109,7 +109,7 @@ module.exports = function run(ctx, report) {
 
   // ES and EN versions must not share the same description (untranslated metadata)
   for (const p of indexable.filter(x => x.lang === 'es')) {
-    const twin = read[p.url.replace(`${S.BASE}/es/`, `${S.BASE}/en/`)];
+    const twin = read[p.alts ? p.alts.en : p.url.replace(`${S.BASE}/es/`, `${S.BASE}/en/`)];
     if (twin && read[p.url].desc && read[p.url].desc === twin.desc) sameText.push({ where: p.file, expected: 'description distinta en ES y EN', found: 'idéntica en ambos idiomas' });
   }
   const dupList = (map, what) => [...map.entries()].filter(([k, v]) => k && v.length > 1).map(([k, v]) => ({ where: v.join(' , '), expected: `${what} único por idioma`, found: k.slice(0, 80) }));

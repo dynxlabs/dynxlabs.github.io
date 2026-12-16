@@ -32,6 +32,7 @@ const path = require('path');
 const { parse } = require('node-html-parser');
 const { rewriteHref } = require('./rewrite-href.js');
 const { get, isInvalid, escapeText, bakeText, bakeLangToggle } = require('./i18n-bake.js');
+const { SOLUTIONS } = require('./solutions.js');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = 'https://dynxlabs.com';
@@ -54,6 +55,112 @@ const PAGES = [
   { src: 'leadership.html', out: 'leadership.html', meta: 'leadership' },
   { src: '404.html',        out: '404.html',        meta: 'notFound' }
 ];
+
+/* ---------- Solution (service) pages ----------
+   Six pages generated from one template (scripts/templates/solution.html,
+   outside the published site) with a different slug per language
+   (/es/soluciones/<slug-es> · /en/solutions/<slug-en>, see scripts/solutions.js).
+   All visible text comes from locales/<lang>.json (solutions.*, services.*,
+   landing.met*, method.*, products.*, faq.*); the build fails if a key is missing. */
+const SOLUTION_TEMPLATE = fs.readFileSync(path.join(ROOT, 'scripts', 'templates', 'solution.html'), 'utf-8');
+
+// Related product cards, same markup and keys as the Products page.
+const PRODUCTS = {
+  orah:    { name: 'products.orahName', desc: 'products.orahDesc', orah: true },
+  synapse: { name: 'products.p1Name',   desc: 'products.p1Desc' },
+  pulse:   { name: 'products.p2Name',   desc: 'products.p2Desc' },
+  connect: { name: 'products.p3Name',   desc: 'products.p3Desc' }
+};
+
+function solutionMain(sol) {
+  const k = sol.key;
+  const block = (titleKey, inner) => `
+      <article class="lp-person lp-svc">
+        <div><h2 data-i18n="${titleKey}"></h2></div>
+        <div class="lp-person-bio">${inner}
+        </div>
+      </article>`;
+  const rows = items => `
+          <div class="lp-rows lp-rows--svc">${items.map(([t, d], i) => `
+            <div class="lp-row"><span class="lp-num">${String(i + 1).padStart(2, '0')}</span><div><h3 data-i18n="${t}"></h3><p class="lp-row-desc" data-i18n="${d}"></p></div></div>`).join('')}
+          </div>`;
+  const tasks = [1, 2, 3, 4, 5, 6].map(n => [`solutions.${k}.t${n}`, `solutions.${k}.t${n}Desc`]);
+  const method = [['landing.met1', 'method.step1Description'], ['landing.met2', 'method.step2Description'], ['landing.met3', 'solutions.met3Desc']];
+  const pr = PRODUCTS[sol.product];
+  if (!pr) throw new Error(`solution ${k}: unknown product ${sol.product}`);
+  const top = `<div class="lp-cell-top"><span class="lp-num">01</span><span class="lp-tag" data-i18n="products.badge"></span></div>`;
+  const card = pr.orah
+    ? `<a class="lp-cell lp-cell--static lp-cell--link" href="/orah-site" target="_blank" rel="noopener" data-i18n-label="products.orahLinkLabel">
+              ${top}
+              <h3 class="lp-pname"><img class="lp-plogo" src="/assets/icons/orah-logo-square.svg" alt="" width="30" height="30" /><span data-i18n="${pr.name}"></span></h3>
+              <p data-i18n="${pr.desc}"></p>
+              <span class="lp-tlink lp-visit">useorah.com <span class="lp-ar" aria-hidden="true">↗</span></span>
+            </a>`
+    : `<div class="lp-cell lp-cell--static">
+              ${top}
+              <h3 data-i18n="${pr.name}"></h3>
+              <p data-i18n="${pr.desc}"></p>
+            </div>`;
+  const faq = sol.faq.map((n, i) => `
+            <div class="faq-item${i === 0 ? ' open' : ''}">
+              <button class="faq-question" aria-expanded="${i === 0 ? 'true' : 'false'}">
+                <span data-i18n="faq.q${n}"></span>
+                <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+              </button>
+              <div class="faq-answer" role="region">
+                <p data-i18n="faq.a${n}"></p>
+              </div>
+            </div>`).join('');
+  return `<main class="lp" id="main-content">
+  <section class="lp-phero">
+    <div class="lp-wrap">
+      <div class="lp-label" data-i18n="solutions.label"></div>
+      <h1 data-i18n="solutions.${k}.title"></h1>
+      <p data-i18n="services.${k}.description"></p>
+    </div>
+  </section>
+  <section class="lp-sec lp-sec--flush">
+    <div class="lp-wrap">${block('solutions.whatTitle', `
+          <p data-i18n="solutions.${k}.what"></p>`)}${block('solutions.tasksTitle', rows(tasks))}${block('solutions.methodTitle', rows(method))}${block('solutions.productTitle', `
+          <div class="lp-grid3 lp-grid1">
+            ${card}
+          </div>`)}${block('solutions.faqTitle', `
+          <div class="faq-container lp-svc-faq">
+            <div class="faq-category">${faq}
+            </div>
+          </div>`)}
+    </div>
+  </section>
+  <section class="lp-fcta">
+    <div class="lp-wrap">
+      <h2 data-i18n="landing.ctaTitle"></h2>
+      <p data-i18n="landing.ctaText"></p>
+      <div class="lp-acts">
+        <a class="lp-btn" href="/contact" data-i18n="landing.ctaBtn"></a>
+        <a class="lp-tlink" href="https://wa.me/56984657801" target="_blank" rel="noopener"><span data-i18n="landing.ctaWa"></span> <span class="lp-ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>`;
+}
+
+function solutionSource(sol) {
+  return SOLUTION_TEMPLATE.split('__META__').join(sol.meta).replace('<!--SOLUTION_MAIN-->', solutionMain(sol));
+}
+
+// Every data-i18n* key of a solution page must exist in both languages (no silent fallbacks).
+function assertKeys(html, dicts, where) {
+  const keys = new Set([...html.matchAll(/data-i18n(?:-label)?="([^"]+)"/g)].map(m => m[1]));
+  for (const [lang, dict] of Object.entries(dicts)) {
+    for (const key of keys) {
+      if (isInvalid(get(dict, key))) throw new Error(`${where}: missing translation ${lang}:${key}`);
+    }
+  }
+}
+
+SOLUTIONS.forEach(sol => PAGES.push({ solution: sol, meta: sol.meta, paths: { es: sol.es, en: sol.en } }));
 
 /* ---------- helpers ---------- */
 function loadLocale(lang) {
@@ -267,9 +374,9 @@ function localizeJsonLdBlocks(html, ctx) {
 /* ---------- bake one page in one language ---------- */
 function bake(lang, dict, page) {
   const cfg      = LANGS[lang];
-  const pageSlug = page.out === 'index.html' ? '' : page.out.replace(/\.html$/, '');
+  const pageSlug = page.paths ? page.paths[lang] : (page.out === 'index.html' ? '' : page.out.replace(/\.html$/, ''));
   const url      = `${BASE}/${lang}/${pageSlug}`;
-  const raw      = fs.readFileSync(path.join(ROOT, page.src), 'utf-8');
+  const raw      = page.solution ? solutionSource(page.solution) : fs.readFileSync(path.join(ROOT, page.src), 'utf-8');
 
   const doctype = (raw.match(/^\s*<!doctype html>/i) || ['<!DOCTYPE html>'])[0].trim();
   const body    = raw.replace(/^\s*<!doctype html>\s*/i, '');
@@ -301,7 +408,7 @@ function bake(lang, dict, page) {
   });
 
   // ---- language toggle: turn buttons into real cross-language links ----
-  bakeLangToggle(root, lang, pageSlug);
+  bakeLangToggle(root, lang, page.paths || pageSlug);
 
   // ---- <head> SEO ----
   // title / og:title / twitter:title from meta.<page>.title (covers the home
@@ -326,7 +433,11 @@ function bake(lang, dict, page) {
     if (head2) head2.insertAdjacentHTML('beforeend', `\n  <link rel="canonical" href="${url}">`);
   }
 
-  const alt = {
+  const alt = page.paths ? {
+    en: `${BASE}/en/${page.paths.en}`,
+    es: `${BASE}/es/${page.paths.es}`,
+    'x-default': `${BASE}/${XDEFAULT}/${page.paths[XDEFAULT]}`
+  } : {
     en: `${BASE}/en/${pageSlug}`,
     es: `${BASE}/es/${pageSlug}`,
     'x-default': `${BASE}/${XDEFAULT}/${pageSlug}`
@@ -371,7 +482,7 @@ function bake(lang, dict, page) {
   let outHtml = `${doctype}\n${root.toString()}`;
   outHtml = localizeJsonLdBlocks(outHtml, { lang, pageUrl: url, metaKey: page.meta, dict });
 
-  const outPath = path.join(ROOT, lang, page.out);
+  const outPath = path.join(ROOT, lang, page.paths ? `${page.paths[lang]}.html` : page.out);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   // Always write LF: the output must be byte-identical on every platform
   // (sources may be checked out with CRLF on Windows and LF in CI).
@@ -381,10 +492,12 @@ function bake(lang, dict, page) {
 
 /* ---------- run ---------- */
 let count = 0;
+const DICTS = { es: loadLocale('es'), en: loadLocale('en') };
+SOLUTIONS.forEach(sol => assertKeys(solutionSource(sol), DICTS, `solution ${sol.key}`));
 for (const lang of Object.keys(LANGS)) {
-  const dict = loadLocale(lang);
+  const dict = DICTS[lang];
   for (const page of PAGES) {
-    if (!fs.existsSync(path.join(ROOT, page.src))) {
+    if (page.src && !fs.existsSync(path.join(ROOT, page.src))) {
       console.warn(`  ! skipped (missing source): ${page.src}`);
       continue;
     }

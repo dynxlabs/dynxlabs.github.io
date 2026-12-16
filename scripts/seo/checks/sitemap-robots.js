@@ -163,7 +163,7 @@ module.exports = function run(ctx, report) {
     const m = e.loc.match(/^https:\/\/dynxlabs\.com\/(es|en)\/(.*)$/);
     if (!m) continue;
     // Legal pages have a different slug per language, so their alternates come from an explicit map.
-    const want = S.LEGAL_ALTS[e.loc] || { es: `${S.BASE}/es/${m[2]}`, en: `${S.BASE}/en/${m[2]}`, 'x-default': `${S.BASE}/${S.XDEFAULT}/${m[2]}` };
+    const want = S.LEGAL_ALTS[e.loc] || S.PAGE_ALTS[e.loc] || { es: `${S.BASE}/es/${m[2]}`, en: `${S.BASE}/en/${m[2]}`, 'x-default': `${S.BASE}/${S.XDEFAULT}/${m[2]}` };
     for (const hl of ['es', 'en', 'x-default']) {
       if (e.alts[hl] !== want[hl]) altProblems.push({ where: e.loc, expected: `${hl} → ${want[hl]}`, found: String(e.alts[hl]) });
     }

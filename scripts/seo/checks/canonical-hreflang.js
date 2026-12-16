@@ -42,6 +42,7 @@ module.exports = function run(ctx, report) {
 
   /* ---------- hreflang ---------- */
   const want = p => {
+    if (p.alts) return p.alts;                  // per-language slugs (solution pages)
     const tail = p.url.replace(`${S.BASE}/${p.lang}/`, '');
     return { es: `${S.BASE}/es/${tail}`, en: `${S.BASE}/en/${tail}`, 'x-default': `${S.BASE}/${S.XDEFAULT}/${tail}` };
   };

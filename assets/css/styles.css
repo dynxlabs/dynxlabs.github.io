@@ -1918,3 +1918,11 @@ body.mm-lock{overflow:hidden}
 .lp-person-bio p+p{margin-top:20px}
 .lp-person-bio strong{color:#fff;font-weight:600}
 @media(max-width:900px){.lp-person{grid-template-columns:1fr;gap:24px}.lp-sign{text-align:left}}
+
+/* Solution (service) pages — blocks reuse .lp-person (title left, content right) */
+.lp-svc+.lp-svc{margin-top:96px}
+.lp-rows--svc{border-top:none}
+.lp-rows--svc .lp-row h3{font-size:clamp(20px,1.9vw,24px)}
+.lp-person-bio .lp-row-desc{font-size:16px;color:var(--lp-t2);line-height:1.6;margin-top:8px;max-width:56ch}
+.lp-grid1{grid-template-columns:minmax(0,1fr)}
+.lp-svc-faq{max-width:none;margin-inline:0}

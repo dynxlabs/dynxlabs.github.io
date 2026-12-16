@@ -73,7 +73,7 @@ module.exports = function run(ctx, report) {
       }
       if (/post-wait/.test(html)) content.push({ where: p.file, expected: 'sin guardia "post-wait" (oculta el contenido hasta que corre JS)', found: 'presente' });
       if (/<script[^>]+src="\/assets\/js\/insight-render\.js"/.test(html)) content.push({ where: p.file, expected: 'sin re-render en cliente del artículo', found: 'insight-render.js cargado' });
-    } else if (p.kind === 'main') {
+    } else if (p.kind === 'main' || p.kind === 'solution') {
       if (words(bodyClone) < 120) content.push({ where: p.file, expected: '≥ 120 palabras en el HTML inicial', found: `${words(bodyClone)}` });
     }
 

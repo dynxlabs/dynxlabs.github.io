@@ -15,6 +15,8 @@
 
 'use strict';
 
+const { TOKENS } = require('./solutions.js');
+
 function rewriteHref(href, lang) {
   if (!href) return href;
   if (href.startsWith('#')) return href;                      // same-page anchor
@@ -27,6 +29,9 @@ function rewriteHref(href, lang) {
   if (href === '/cookie-policy') return lang === 'es' ? '/es/privacidad/#sec-6' : '/en/privacy/#sec-6';
   // Sitio de DYNX Orah: la portada en español es la raíz y la inglesa vive en /en/.
   if (href === '/orah-site') return lang === 'es' ? 'https://useorah.com/' : 'https://useorah.com/en/';
+  // Solution pages have a different slug per language (scripts/solutions.js):
+  // the token "/solutions/<slug-en>" maps to /es/soluciones/<slug-es> or /en/solutions/<slug-en>.
+  if (Object.prototype.hasOwnProperty.call(TOKENS, href)) return `/${lang}/${TOKENS[href][lang]}`;
 
   const sameOrigin = href.match(/^https?:\/\/(?:www\.)?dynxlabs\.com(\/[^\s]*)?$/i);
   if (/^(mailto:|tel:|sms:|https?:)/i.test(href) && !sameOrigin) return href; // external

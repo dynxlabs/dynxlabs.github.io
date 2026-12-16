@@ -27,6 +27,14 @@
   // With l = null (legacy pages) the href is returned unchanged.
   function localizeHref(href, l) {
     if (!l || !href || href.charAt(0) !== '/' || href.charAt(1) === '/') return href;
+    // Solution pages: different slug per language (same map as scripts/solutions.js).
+    const SOL = {
+      'ai-agents': 'agentes-de-ia', 'workflow-automation': 'automatizacion-de-procesos',
+      'dashboards-reporting': 'dashboards-y-reportes', 'system-integrations': 'integracion-de-sistemas',
+      'business-intelligence': 'inteligencia-de-negocios', 'custom-saas': 'software-a-medida'
+    };
+    const sm = href.match(/^\/solutions\/([a-z-]+)$/);
+    if (sm && Object.prototype.hasOwnProperty.call(SOL, sm[1])) return l === 'es' ? '/es/soluciones/' + SOL[sm[1]] : '/en/solutions/' + sm[1];
     if (/^\/(es|en)(\/|#|$)/.test(href)) return href;
     if (/^\/(assets|favicon|site\.webmanifest|robots\.txt|sitemap|locales)/i.test(href)) return href;
     if (href === '/') return '/' + l + '/';
@@ -51,12 +59,12 @@
       id: 'soluciones', label: { es: 'Soluciones', en: 'Solutions' },
       pk: { es: 'Qué hacemos', en: 'What we do' },
       primary: [
-        { t: { es: 'AI Agents', en: 'AI Agents' }, h: '/#ai-agents' },
-        { t: { es: 'Workflow Automation', en: 'Workflow Automation' }, h: '/#workflow' },
-        { t: { es: 'Dashboards & Reporting', en: 'Dashboards & Reporting' }, h: '/#dashboards' },
-        { t: { es: 'System Integrations', en: 'System Integrations' }, h: '/#integrations' },
-        { t: { es: 'Business Intelligence', en: 'Business Intelligence' }, h: '/#bi' },
-        { t: { es: 'Custom SaaS', en: 'Custom SaaS' }, h: '/#saas' }
+        { t: { es: 'AI Agents', en: 'AI Agents' }, h: '/solutions/ai-agents' },
+        { t: { es: 'Workflow Automation', en: 'Workflow Automation' }, h: '/solutions/workflow-automation' },
+        { t: { es: 'Dashboards & Reporting', en: 'Dashboards & Reporting' }, h: '/solutions/dashboards-reporting' },
+        { t: { es: 'System Integrations', en: 'System Integrations' }, h: '/solutions/system-integrations' },
+        { t: { es: 'Business Intelligence', en: 'Business Intelligence' }, h: '/solutions/business-intelligence' },
+        { t: { es: 'Custom SaaS', en: 'Custom SaaS' }, h: '/solutions/custom-saas' }
       ],
       sk: { es: 'Cómo trabajamos', en: 'How we work' },
       secondary: [
@@ -120,9 +128,9 @@
   };
 
   const SERVICES = [
-    { t: 'AI Agents', h: '/#ai-agents' }, { t: 'Workflow Automation', h: '/#workflow' },
-    { t: 'Dashboards & Reporting', h: '/#dashboards' }, { t: 'System Integrations', h: '/#integrations' },
-    { t: 'Business Intelligence', h: '/#bi' }, { t: 'Custom SaaS', h: '/#saas' }
+    { t: 'AI Agents', h: '/solutions/ai-agents' }, { t: 'Workflow Automation', h: '/solutions/workflow-automation' },
+    { t: 'Dashboards & Reporting', h: '/solutions/dashboards-reporting' }, { t: 'System Integrations', h: '/solutions/system-integrations' },
+    { t: 'Business Intelligence', h: '/solutions/business-intelligence' }, { t: 'Custom SaaS', h: '/solutions/custom-saas' }
   ];
   const PAGES = [
     { t: { es: 'Inicio', en: 'Home' }, d: { es: 'Automate the Work. Accelerate the Business.', en: 'Automate the Work. Accelerate the Business.' }, h: '/' },
