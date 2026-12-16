@@ -45,6 +45,10 @@ const PAGES = [
   { file: 'leadership', label: 'Leadership', title: 'Arois Monsalve', sub: 'Founder & CEO · DYNX Labs' }
 ];
 
+// Solution (service) pages: one image each (English, like the other main pages).
+const EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'locales', 'en.json'), 'utf-8'));
+require('./solutions.js').SOLUTIONS.forEach(x => PAGES.push({ file: x.meta, label: 'Solutions', title: EN.solutions[x.key].title }));
+
 function html({ hero, label, title, sub, meta }) {
   const size = hero ? 84 : title.length > 70 ? 54 : title.length > 45 ? 62 : 72;
   return `<!doctype html><html><head><meta charset="utf-8">

@@ -81,7 +81,8 @@ function bakeLangToggle(root, lang, tail) {
     if (!btnLang) return;
     const label  = (btn.text || btnLang.toUpperCase()).trim();
     const active = btnLang === lang;
-    const href   = `/${btnLang}/${tail}`;
+    // tail: same path in every language (string) or a per-language map { es, en }
+    const href   = `/${btnLang}/${typeof tail === 'object' ? tail[btnLang] : tail}`;
     const cls    = `lang-btn${active ? ' active' : ''}`;
     btn.insertAdjacentHTML(
       'afterend',

@@ -359,6 +359,30 @@
     "notFound": {
       "title": "404 — Página no encontrada | DYNX Labs",
       "desc": "La página que buscas no existe o ha sido movida. Vuelve al inicio de DYNX Labs."
+    },
+    "solAiAgents": {
+      "title": "Agentes de IA (AI Agents) | DYNX Labs",
+      "desc": "Agentes de IA a la medida de tu operación: atienden consultas, gestionan leads, procesan documentos y actúan dentro de tus sistemas."
+    },
+    "solWorkflow": {
+      "title": "Automatización de procesos (Workflow Automation) | DYNX Labs",
+      "desc": "Automatizamos los procesos repetitivos de tu empresa conectando las herramientas que ya usas: formularios, avisos, aprobaciones, pedidos y más."
+    },
+    "solDashboards": {
+      "title": "Dashboards y reportes (Dashboards & Reporting) | DYNX Labs",
+      "desc": "Dashboards y reportes que reúnen tus datos en una sola vista, se actualizan solos y usan IA para destacar lo que requiere atención."
+    },
+    "solIntegrations": {
+      "title": "Integración de sistemas (System Integrations) | DYNX Labs",
+      "desc": "Conectamos tu CRM, ventas, contabilidad y planillas para que compartan la misma información, sin doble digitación ni exportaciones manuales."
+    },
+    "solBi": {
+      "title": "Inteligencia de negocios (Business Intelligence) | DYNX Labs",
+      "desc": "Ordenamos, consolidamos y analizamos los datos de tu operación para saber qué se vende, qué cuesta y qué cambia, y automatizar decisiones."
+    },
+    "solSaas": {
+      "title": "Software a medida (Custom SaaS) | DYNX Labs",
+      "desc": "Diseñamos y desarrollamos software a medida: herramientas internas, portales para clientes y plataformas con IA, pensadas para tu negocio."
     }
   },
   "a11y": {
@@ -402,5 +426,110 @@
     "bio4a1": "Así nació ",
     "bio4brand": "DYNX Labs",
     "bio4a2": ". No para sumar tecnología por el simple hecho de hacerlo, ni para crear demostraciones que impresionen y después queden en el olvido. Sino para diseñar e implementar sistemas que funcionen en el mundo real, reduzcan el trabajo repetitivo y devuelvan a las personas algo que ninguna organización puede permitirse desperdiciar: "
+  },
+  "solutions": {
+    "label": "Soluciones",
+    "whatTitle": "Qué es",
+    "tasksTitle": "Qué resuelve",
+    "methodTitle": "Cómo lo hacemos",
+    "productTitle": "Producto relacionado",
+    "faqTitle": "Preguntas frecuentes",
+    "met3Desc": "Ponemos la solución en producción con pruebas reales, capacitamos a tu equipo y te acompañamos después del lanzamiento para ajustar lo que haga falta.",
+    "ai": {
+      "title": "Agentes de IA",
+      "what": "Un agente de IA recibe la información que llega a tu operación —un mensaje, un correo, un documento o un formulario—, decide el siguiente paso según las reglas de tu negocio y actúa dentro de tus sistemas: registra, actualiza, notifica o deriva a una persona cuando hace falta. Lo diseñamos a la medida de tus procesos y lo conectamos con las herramientas que ya usas.",
+      "t1": "Atención de consultas",
+      "t1Desc": "Responde preguntas frecuentes por WhatsApp, correo o web, a cualquier hora.",
+      "t2": "Gestión de leads",
+      "t2Desc": "Califica a cada interesado y lo registra en tu CRM o planilla.",
+      "t3": "Correos y solicitudes",
+      "t3Desc": "Clasifica, responde o deriva cada mensaje a la persona correcta.",
+      "t4": "Documentos",
+      "t4Desc": "Extrae datos de facturas, órdenes o formularios y los carga en tus sistemas.",
+      "t5": "Agendamiento",
+      "t5Desc": "Coordina citas y envía confirmaciones y recordatorios.",
+      "t6": "Reportes",
+      "t6Desc": "Prepara resúmenes de tu operación a partir de tus datos."
+    },
+    "workflow": {
+      "title": "Automatización de procesos",
+      "what": "Automatizar un flujo de trabajo es conectar las herramientas que tu equipo ya usa para que la información pase de una a otra sin trabajo manual. Cuando ocurre algo —llega un formulario, se confirma una venta o se actualiza una planilla—, el flujo ejecuta los pasos siguientes según reglas definidas: copia datos, crea registros, envía avisos y deja todo registrado. Diseñamos cada flujo a partir de cómo trabaja hoy tu equipo.",
+      "t1": "Traspaso de datos",
+      "t1Desc": "Mueve la información de un sistema a otro sin copiar y pegar.",
+      "t2": "Formularios y solicitudes",
+      "t2Desc": "Registra cada respuesta y la envía a la persona responsable.",
+      "t3": "Avisos y seguimientos",
+      "t3Desc": "Envía notificaciones y recordatorios por correo, WhatsApp o Slack cuando ocurre un evento.",
+      "t4": "Aprobaciones",
+      "t4Desc": "Lleva cada solicitud por los pasos de revisión definidos hasta su aprobación.",
+      "t5": "Pedidos y facturación",
+      "t5Desc": "Conecta ventas, inventario y facturación para que cada pedido avance sin pasos manuales.",
+      "t6": "Archivos y documentos",
+      "t6Desc": "Guarda y ordena cada documento en la carpeta que corresponde."
+    },
+    "dashboards": {
+      "title": "Dashboards y reportes",
+      "what": "Un dashboard reúne en una sola pantalla los datos que hoy están repartidos entre planillas, sistemas y correos, y los mantiene actualizados de forma automática. Definimos contigo qué indicadores necesitas seguir, conectamos las fuentes de datos y diseñamos vistas claras para cada área. Los reportes periódicos se generan y envían solos, y la IA resume lo que cambió y destaca lo que requiere atención.",
+      "t1": "Datos en un solo lugar",
+      "t1Desc": "Reúne la información de tus planillas y sistemas en una misma vista.",
+      "t2": "Indicadores clave",
+      "t2Desc": "Muestra las métricas que tu equipo necesita seguir, siempre actualizadas.",
+      "t3": "Reportes periódicos",
+      "t3Desc": "Genera y envía reportes diarios, semanales o mensuales sin armarlos a mano.",
+      "t4": "Alertas",
+      "t4Desc": "Avisa cuando un indicador sale del rango que definiste.",
+      "t5": "Vistas por área",
+      "t5Desc": "Entrega a cada equipo o responsable la información que le corresponde.",
+      "t6": "Resúmenes con IA",
+      "t6Desc": "Explica en lenguaje simple qué cambió y qué requiere atención."
+    },
+    "integrations": {
+      "title": "Integración de sistemas",
+      "what": "Integrar sistemas es lograr que tus herramientas compartan la misma información sin exportaciones, planillas intermedias ni carga manual. Revisamos cómo se relacionan hoy tu CRM, tu sistema de ventas, tu contabilidad y tus planillas, definimos qué sistema manda en cada dato y construimos las conexiones —por API o con plataformas de integración— para que todo se sincronice de forma automática y confiable.",
+      "t1": "Sincronización de datos",
+      "t1Desc": "Mantiene clientes, productos y pedidos iguales en todos tus sistemas.",
+      "t2": "Conexión por API",
+      "t2Desc": "Conecta tus herramientas a través de sus interfaces oficiales.",
+      "t3": "Fin de la doble digitación",
+      "t3Desc": "Elimina la carga manual del mismo dato en dos sistemas.",
+      "t4": "Fuente única de datos",
+      "t4Desc": "Define qué sistema manda en cada dato para evitar versiones distintas.",
+      "t5": "Migración de datos",
+      "t5Desc": "Traslada tu información a un sistema nuevo de forma ordenada.",
+      "t6": "Monitoreo de conexiones",
+      "t6Desc": "Avisa si una integración falla para corregirla a tiempo."
+    },
+    "bi": {
+      "title": "Inteligencia de negocios",
+      "what": "La inteligencia de negocios convierte los datos de tu operación en respuestas para decidir mejor. Ordenamos y limpiamos la información de tus distintas fuentes, la consolidamos en una base confiable y construimos los análisis que tu negocio necesita: qué se vende, qué cuesta, dónde se pierde tiempo y qué está cambiando. Cuando una decisión se repite y sigue reglas claras, la automatizamos.",
+      "t1": "Consolidación de datos",
+      "t1Desc": "Une la información de tus distintas fuentes en una base confiable.",
+      "t2": "Limpieza de datos",
+      "t2Desc": "Corrige duplicados, formatos y vacíos antes de analizar.",
+      "t3": "Ventas y costos",
+      "t3Desc": "Identifica qué productos, clientes y canales aportan más a tu negocio.",
+      "t4": "Tendencias",
+      "t4Desc": "Detecta cambios en tus indicadores a lo largo del tiempo.",
+      "t5": "Proyecciones",
+      "t5Desc": "Estima la demanda o los resultados de los próximos períodos a partir de tu historial.",
+      "t6": "Decisiones automatizadas",
+      "t6Desc": "Aplica de forma automática reglas definidas, como reponer inventario o priorizar clientes."
+    },
+    "saas": {
+      "title": "Software a medida",
+      "what": "Cuando ninguna herramienta del mercado se ajusta a cómo trabaja tu negocio, construimos una a medida. Diseñamos y desarrollamos aplicaciones web —con usuarios, permisos, base de datos e integraciones— pensadas para tus procesos, y las dejamos funcionando en la nube. Puede ser una herramienta interna para tu equipo o una plataforma que ofreces a tus propios clientes.",
+      "t1": "Herramientas internas",
+      "t1Desc": "Aplicaciones para gestionar procesos propios que hoy viven en planillas.",
+      "t2": "Portales para clientes",
+      "t2Desc": "Espacios donde tus clientes consultan, solicitan o hacen seguimiento.",
+      "t3": "Usuarios y permisos",
+      "t3Desc": "Accesos por rol para que cada persona vea solo lo que le corresponde.",
+      "t4": "Reservas y agendamiento",
+      "t4Desc": "Plataformas para gestionar horas, citas y disponibilidad.",
+      "t5": "Integración con tus sistemas",
+      "t5Desc": "Conecta la aplicación con las herramientas que ya usas.",
+      "t6": "Funciones con IA",
+      "t6Desc": "Incorpora agentes o análisis con IA dentro de la aplicación."
+    }
   }
 }

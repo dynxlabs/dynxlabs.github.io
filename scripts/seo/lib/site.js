@@ -55,6 +55,16 @@ for (const lg of LEGAL_PAGES) {
   LEGAL_ALTS[es] = alts; LEGAL_ALTS[en] = alts;
 }
 
+// Solution (service) pages: indexable, generated, different slug per language
+// (scripts/solutions.js). PAGE_ALTS gives their exact es/en/x-default URLs.
+const { SOLUTIONS } = require('../../solutions.js');
+const PAGE_ALTS = {}; // page URL -> { es, en, x-default }
+for (const sol of SOLUTIONS) {
+  const es = `${BASE}/es/${sol.es}`, en = `${BASE}/en/${sol.en}`;
+  const alts = { es, en, 'x-default': XDEFAULT === 'es' ? es : en };
+  PAGE_ALTS[es] = alts; PAGE_ALTS[en] = alts;
+}
+
 const GLOBAL_IDS = {
   organization: `${BASE}/#organization`,
   person:       `${BASE}/#person-arois`,
@@ -84,6 +94,11 @@ function expectedPages(posts) {
     for (const m of MAIN_PAGES) {
       pages.push({ kind: 'main', lang, slug: m.slug, meta: m.meta, indexable: true,
                    file: `${lang}/${m.file}`, url: `${BASE}/${lang}/${m.slug}`, path: `/${lang}/${m.slug}` });
+    }
+    for (const sol of SOLUTIONS) {
+      pages.push({ kind: 'solution', lang, slug: sol[lang], meta: sol.meta, indexable: true,
+                   file: `${lang}/${sol[lang]}.html`, url: `${BASE}/${lang}/${sol[lang]}`, path: `/${lang}/${sol[lang]}`,
+                   alts: PAGE_ALTS[`${BASE}/${lang}/${sol[lang]}`] });
     }
     for (const p of posts) {
       pages.push({ kind: 'article', lang, slug: p.slug, post: p, indexable: true,
@@ -191,7 +206,7 @@ function listFiles(dirRel) {
 }
 
 module.exports = {
-  ROOT, BASE, LANGS, XDEFAULT, OG_LOCALE, MAIN_PAGES, GLOBAL_IDS, FEED_FILES, LEGAL_FILES, LEGAL_PATHS, LEGAL_ALTS,
+  ROOT, BASE, LANGS, XDEFAULT, OG_LOCALE, MAIN_PAGES, SOLUTIONS, PAGE_ALTS, GLOBAL_IDS, FEED_FILES, LEGAL_FILES, LEGAL_PATHS, LEGAL_ALTS,
   rel, abs, read, isFile, isDir, loadPosts, loadLocale, expectedPages, other,
   doc, jsonLdBlocks, walkLd, typesOf, resolvePath, internalPath, norm, plain, listFiles
 };

@@ -87,6 +87,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/insights"/>
   </url>
   <url>
+    <loc>https://dynxlabs.com/es/soluciones/agentes-de-ia</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/agentes-de-ia"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/ai-agents"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/agentes-de-ia"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/en/solutions/ai-agents</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/agentes-de-ia"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/ai-agents"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/agentes-de-ia"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/es/soluciones/automatizacion-de-procesos</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/automatizacion-de-procesos"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/workflow-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/automatizacion-de-procesos"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/en/solutions/workflow-automation</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/automatizacion-de-procesos"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/workflow-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/automatizacion-de-procesos"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/es/soluciones/dashboards-y-reportes</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/dashboards-y-reportes"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/dashboards-reporting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/dashboards-y-reportes"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/en/solutions/dashboards-reporting</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/dashboards-y-reportes"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/dashboards-reporting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/dashboards-y-reportes"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/es/soluciones/integracion-de-sistemas</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/integracion-de-sistemas"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/system-integrations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/integracion-de-sistemas"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/en/solutions/system-integrations</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/integracion-de-sistemas"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/system-integrations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/integracion-de-sistemas"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/es/soluciones/inteligencia-de-negocios</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/inteligencia-de-negocios"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/business-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/inteligencia-de-negocios"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/en/solutions/business-intelligence</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/inteligencia-de-negocios"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/business-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/inteligencia-de-negocios"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/es/soluciones/software-a-medida</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/software-a-medida"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/custom-saas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/software-a-medida"/>
+  </url>
+  <url>
+    <loc>https://dynxlabs.com/en/solutions/custom-saas</loc>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/soluciones/software-a-medida"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/solutions/custom-saas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynxlabs.com/es/soluciones/software-a-medida"/>
+  </url>
+  <url>
     <loc>https://dynxlabs.com/es/privacidad/</loc>
     <xhtml:link rel="alternate" hreflang="es"        href="https://dynxlabs.com/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="en"        href="https://dynxlabs.com/en/privacy/"/>

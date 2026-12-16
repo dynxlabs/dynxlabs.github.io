@@ -105,7 +105,7 @@ const FAQ = (() => {
       const question = item.querySelector('.faq-question');
       if (!question) return;
 
-      question.setAttribute('aria-expanded', 'false');
+      question.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
       question.addEventListener('click', () => toggle(item, items));
     });
   }

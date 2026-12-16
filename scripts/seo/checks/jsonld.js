@@ -13,6 +13,7 @@ const EXPECTED = {
   insights:   ['BreadcrumbList', 'CollectionPage'],
   leadership: ['BreadcrumbList', 'ProfilePage'],
   article:    ['BlogPosting', 'BreadcrumbList'],
+  solution:   [],
   404:        []
 };
 const PAGE_TYPES = ['WebPage', 'CollectionPage', 'ProfilePage', 'AboutPage', 'ContactPage'];

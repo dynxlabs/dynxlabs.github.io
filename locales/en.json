@@ -359,6 +359,30 @@
     "notFound": {
       "title": "404 — Page Not Found | DYNX Labs",
       "desc": "The page you are looking for could not be found. Return to the DYNX Labs homepage."
+    },
+    "solAiAgents": {
+      "title": "AI Agents | DYNX Labs",
+      "desc": "AI agents built around your operations: they handle inquiries, manage leads, process documents and take action inside your systems."
+    },
+    "solWorkflow": {
+      "title": "Workflow Automation | DYNX Labs",
+      "desc": "We automate your company’s repetitive processes by connecting the tools you already use: forms, notifications, approvals, orders and more."
+    },
+    "solDashboards": {
+      "title": "Dashboards & Reporting | DYNX Labs",
+      "desc": "Dashboards and reports that bring your data into a single view, update themselves and use AI to highlight what needs attention."
+    },
+    "solIntegrations": {
+      "title": "System Integrations | DYNX Labs",
+      "desc": "We connect your CRM, sales, accounting and spreadsheets so they share the same information, with no double entry or manual exports."
+    },
+    "solBi": {
+      "title": "Business Intelligence | DYNX Labs",
+      "desc": "We organize, consolidate and analyze your operational data to show what sells, what it costs and what is changing, and to automate decisions."
+    },
+    "solSaas": {
+      "title": "Custom SaaS | DYNX Labs",
+      "desc": "We design and build custom software: internal tools, customer portals and AI-powered platforms, built around how your business works."
     }
   },
   "a11y": {
@@ -402,5 +426,110 @@
     "bio4a1": "That is how ",
     "bio4brand": "DYNX Labs",
     "bio4a2": " was born. Not to add technology for its own sake, nor to create demos that impress and are then forgotten, but to design and deploy systems that work in the real world, reduce repetitive work and give people back something no organization can afford to waste: "
+  },
+  "solutions": {
+    "label": "Solutions",
+    "whatTitle": "What it is",
+    "tasksTitle": "What it solves",
+    "methodTitle": "How we do it",
+    "productTitle": "Related product",
+    "faqTitle": "Frequently asked questions",
+    "met3Desc": "We take the solution live with real-world testing, train your team, and stay with you after launch to fine-tune whatever is needed.",
+    "ai": {
+      "title": "AI Agents",
+      "what": "An AI agent receives the information that reaches your operation —a message, an email, a document or a form—, decides the next step according to your business rules and acts inside your systems: it records, updates, notifies or hands off to a person when needed. We design it around your processes and connect it to the tools you already use.",
+      "t1": "Customer inquiries",
+      "t1Desc": "Answers frequently asked questions via WhatsApp, email or web, at any hour.",
+      "t2": "Lead management",
+      "t2Desc": "Qualifies each prospect and records them in your CRM or spreadsheet.",
+      "t3": "Emails and requests",
+      "t3Desc": "Sorts, answers or routes each message to the right person.",
+      "t4": "Documents",
+      "t4Desc": "Extracts data from invoices, orders or forms and loads it into your systems.",
+      "t5": "Scheduling",
+      "t5Desc": "Coordinates appointments and sends confirmations and reminders.",
+      "t6": "Reports",
+      "t6Desc": "Prepares summaries of your operation from your data."
+    },
+    "workflow": {
+      "title": "Workflow Automation",
+      "what": "Automating a workflow means connecting the tools your team already uses so information moves from one to the next without manual work. When something happens —a form arrives, a sale is confirmed or a spreadsheet is updated—, the workflow runs the next steps according to defined rules: it copies data, creates records, sends notifications and logs everything. We design each workflow around how your team works today.",
+      "t1": "Data handoffs",
+      "t1Desc": "Moves information from one system to another without copy and paste.",
+      "t2": "Forms and requests",
+      "t2Desc": "Records every response and sends it to the person in charge.",
+      "t3": "Notifications and follow-ups",
+      "t3Desc": "Sends notifications and reminders by email, WhatsApp or Slack when an event occurs.",
+      "t4": "Approvals",
+      "t4Desc": "Takes each request through the defined review steps until it is approved.",
+      "t5": "Orders and invoicing",
+      "t5Desc": "Connects sales, inventory and invoicing so every order moves forward without manual steps.",
+      "t6": "Files and documents",
+      "t6Desc": "Saves and organizes each document in the right folder."
+    },
+    "dashboards": {
+      "title": "Dashboards & Reporting",
+      "what": "A dashboard brings together on a single screen the data that is spread today across spreadsheets, systems and emails, and keeps it updated automatically. We define with you which indicators you need to track, connect the data sources and design clear views for each area. Recurring reports are generated and sent on their own, and AI summarizes what changed and highlights what needs attention.",
+      "t1": "Data in one place",
+      "t1Desc": "Brings information from your spreadsheets and systems into a single view.",
+      "t2": "Key indicators",
+      "t2Desc": "Shows the metrics your team needs to track, always up to date.",
+      "t3": "Recurring reports",
+      "t3Desc": "Generates and sends daily, weekly or monthly reports without building them by hand.",
+      "t4": "Alerts",
+      "t4Desc": "Notifies you when an indicator moves outside the range you defined.",
+      "t5": "Views by area",
+      "t5Desc": "Gives each team or manager the information that concerns them.",
+      "t6": "AI summaries",
+      "t6Desc": "Explains in plain language what changed and what needs attention."
+    },
+    "integrations": {
+      "title": "System Integrations",
+      "what": "Integrating systems means getting your tools to share the same information, without exports, intermediate spreadsheets or manual entry. We review how your CRM, sales system, accounting and spreadsheets relate today, define which system owns each piece of data and build the connections —via API or integration platforms— so everything syncs automatically and reliably.",
+      "t1": "Data synchronization",
+      "t1Desc": "Keeps customers, products and orders consistent across all your systems.",
+      "t2": "API connections",
+      "t2Desc": "Connects your tools through their official interfaces.",
+      "t3": "No more double entry",
+      "t3Desc": "Eliminates entering the same data manually in two systems.",
+      "t4": "Single source of truth",
+      "t4Desc": "Defines which system owns each piece of data to avoid conflicting versions.",
+      "t5": "Data migration",
+      "t5Desc": "Moves your information to a new system in an orderly way.",
+      "t6": "Connection monitoring",
+      "t6Desc": "Alerts you if an integration fails so it can be fixed in time."
+    },
+    "bi": {
+      "title": "Business Intelligence",
+      "what": "Business intelligence turns your operational data into answers for better decisions. We organize and clean the information from your different sources, consolidate it into a reliable base and build the analyses your business needs: what sells, what it costs, where time is lost and what is changing. When a decision repeats and follows clear rules, we automate it.",
+      "t1": "Data consolidation",
+      "t1Desc": "Combines information from your different sources into a reliable base.",
+      "t2": "Data cleansing",
+      "t2Desc": "Fixes duplicates, formats and gaps before analysis.",
+      "t3": "Sales and costs",
+      "t3Desc": "Identifies which products, customers and channels contribute most to your business.",
+      "t4": "Trends",
+      "t4Desc": "Detects changes in your indicators over time.",
+      "t5": "Forecasts",
+      "t5Desc": "Estimates demand or results for upcoming periods based on your history.",
+      "t6": "Automated decisions",
+      "t6Desc": "Automatically applies defined rules, such as restocking inventory or prioritizing customers."
+    },
+    "saas": {
+      "title": "Custom SaaS",
+      "what": "When no tool on the market fits how your business works, we build one for you. We design and develop web applications —with users, permissions, a database and integrations— built around your processes, and we leave them running in the cloud. It can be an internal tool for your team or a platform you offer to your own customers.",
+      "t1": "Internal tools",
+      "t1Desc": "Applications to manage your own processes that live in spreadsheets today.",
+      "t2": "Customer portals",
+      "t2Desc": "Spaces where your customers can check, request or track.",
+      "t3": "Users and permissions",
+      "t3Desc": "Role-based access so each person sees only what concerns them.",
+      "t4": "Booking and scheduling",
+      "t4Desc": "Platforms to manage time slots, appointments and availability.",
+      "t5": "Integration with your systems",
+      "t5Desc": "Connects the application with the tools you already use.",
+      "t6": "AI features",
+      "t6Desc": "Adds agents or AI-driven analysis inside the application."
+    }
   }
 }
