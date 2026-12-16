@@ -2,7 +2,7 @@
    DYNX Labs — Solution (service) pages: single source of truth
    File: scripts/solutions.js
 
-   The six service pages live at a different slug per language:
+   The six service pages (plus the index page HUB) live at a different slug per language:
      /es/soluciones/<slug-es>   ·   /en/solutions/<slug-en>
    Internal links use the language-neutral token "/solutions/<slug-en>",
    which scripts/rewrite-href.js (build) and assets/js/megamenu.js
@@ -31,8 +31,12 @@ const SOLUTIONS = [
   { key: 'saas',         meta: 'solSaas',         es: 'soluciones/software-a-medida',         en: 'solutions/custom-saas',            product: 'orah',    faq: [2, 4, 7, 5] }
 ];
 
+// Index page listing the six (same format as the Products overview page).
+// Token "/solutions" -> /es/soluciones · /en/solutions.
+const HUB = { key: 'hub', meta: 'solHub', es: 'soluciones', en: 'solutions' };
+
 // Language-neutral link token -> per-language path (without the /<lang>/ prefix).
 const TOKENS = {};
-SOLUTIONS.forEach(s => { TOKENS[`/${s.en}`] = { es: s.es, en: s.en }; });
+[HUB, ...SOLUTIONS].forEach(s => { TOKENS[`/${s.en}`] = { es: s.es, en: s.en }; });
 
-module.exports = { SOLUTIONS, TOKENS };
+module.exports = { SOLUTIONS, HUB, TOKENS };
