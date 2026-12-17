@@ -1874,8 +1874,12 @@ body.mm-lock{overflow:hidden}
 .lp-cell-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lp-tag{font-size:12px;color:var(--lp-t2);border:1px solid var(--lp-line2);border-radius:999px;padding:3px 10px}
 /* Tarjeta de producto enlazada a su sitio (logo junto al nombre, enlace al pie) */
-.lp-pname{display:flex;align-items:center;gap:12px}
-.lp-plogo{flex:none;width:30px;height:30px;border-radius:6px}
+/* Logo completo del producto en su tarjeta (Orah, Synapse); el nombre queda como texto oculto para buscadores y lectores de pantalla */
+.lp-brand{display:flex;align-items:flex-start;height:42px}
+.lp-brand-logo{display:block;flex:none;height:auto}
+.lp-brand-logo--orah{width:91px}
+.lp-brand-logo--synapse{width:171px;margin-top:5.6px}
+.lp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .lp-visit{margin-top:auto;padding-top:24px}
 .lp-cell--link:hover .lp-visit{color:#fff!important}
 .lp-cell--link:hover .lp-ar{transform:translate(2px,-2px)}

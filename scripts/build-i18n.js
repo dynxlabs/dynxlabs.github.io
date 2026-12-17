@@ -67,7 +67,7 @@ const SOLUTION_TEMPLATE = fs.readFileSync(path.join(ROOT, 'scripts', 'templates'
 // Related product cards, same markup and keys as the Products page.
 const PRODUCTS = {
   orah:    { name: 'products.orahName', desc: 'products.orahDesc', orah: true },
-  synapse: { name: 'products.p1Name',   desc: 'products.p1Desc' },
+  synapse: { name: 'products.p1Name',   desc: 'products.p1Desc', logo: 'synapse' },
   pulse:   { name: 'products.p2Name',   desc: 'products.p2Desc' },
   connect: { name: 'products.p3Name',   desc: 'products.p3Desc' }
 };
@@ -92,13 +92,13 @@ function solutionMain(sol) {
   const card = pr.orah
     ? `<a class="lp-cell lp-cell--static lp-cell--link" href="/orah-site" target="_blank" rel="noopener" data-i18n-label="products.orahLinkLabel">
               ${top}
-              <h3 class="lp-pname"><img class="lp-plogo" src="/assets/icons/orah-logo-square.svg" alt="" width="30" height="30" /><span data-i18n="${pr.name}"></span></h3>
+              <h3 class="lp-brand"><img class="lp-brand-logo lp-brand-logo--orah" src="/assets/icons/orah-logo-full.svg" alt="" width="91" height="36" /><span class="lp-sr" data-i18n="${pr.name}"></span></h3>
               <p data-i18n="${pr.desc}"></p>
               <span class="lp-tlink lp-visit">useorah.com <span class="lp-ar" aria-hidden="true">↗</span></span>
             </a>`
     : `<div class="lp-cell lp-cell--static">
               ${top}
-              <h3 data-i18n="${pr.name}"></h3>
+              ${pr.logo ? `<h3 class="lp-brand"><img class="lp-brand-logo lp-brand-logo--synapse" src="/assets/icons/synapse-logo-full.svg" alt="" width="171" height="36" /><span class="lp-sr" data-i18n="${pr.name}"></span></h3>` : `<h3 data-i18n="${pr.name}"></h3>`}
               <p data-i18n="${pr.desc}"></p>
             </div>`;
   const faq = sol.faq.map((n, i) => `
